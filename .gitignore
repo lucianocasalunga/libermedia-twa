@@ -19,3 +19,10 @@ captures/
 # Android Studio
 *.hprof
 .DS_Store
+
+# Memórias e docs internos — NUNCA commitar (Cláusula Pétrea 005 + política libersec)
+MEMORIA.md
+MEMORIA_RASCUNHO.md
+*_MEMORIA.md
+PLANO_*.md
+SUBMISSOES_*.md
