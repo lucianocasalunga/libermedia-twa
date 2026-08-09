@@ -1,0 +1,19 @@
+LiberMedia is a mobile-focused Nostr client built by LiberNet.
+
+Nostr is an open, decentralized social protocol: you own your identity (a keypair) and your content lives on relays you choose, not on a company's servers.
+
+Features:
+- Algorithmic feed with Web of Trust (WoT)
+- Reels — short-form videos
+- Built-in messenger (DMs over Nostr)
+- Lightning payments via NWC (Nostr Wallet Connect)
+- Zaps — Bitcoin tips directly on posts
+- Guest mode — browse without an account
+- Themes: Abismo (dark), Neve (light) and more
+
+Built entirely on open technology: Nostr, Bitcoin and the Lightning Network.
+
+This app is a Trusted Web Activity (TWA) wrapper around the LiberMedia Progressive Web App (media.libernet.app). Both the app wrapper and the web client are open source (MIT).
+
+Source code: https://github.com/lucianocasalunga/libermedia-twa
+Website: https://media.libernet.app

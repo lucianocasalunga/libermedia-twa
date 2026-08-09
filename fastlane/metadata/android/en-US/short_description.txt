@@ -1,0 +1,1 @@
+Decentralized Nostr social client with Lightning zaps, DMs and reels
