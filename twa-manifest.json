@@ -19,8 +19,8 @@
     "path": "release.keystore",
     "alias": "libermedia"
   },
-  "appVersionName": "2.1.0",
-  "appVersionCode": 3,
+  "appVersionName": "2.2.3",
+  "appVersionCode": 8,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://media.libernet.app/manifest.json",
@@ -44,5 +44,5 @@
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "displayOverride": [],
-  "appVersion": "2.1.0"
+  "appVersion": "2.2.3"
 }
