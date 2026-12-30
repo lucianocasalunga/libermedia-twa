@@ -55,10 +55,10 @@ android {
     namespace "app.libernet.media"
     defaultConfig {
         applicationId "app.libernet.media"
-        minSdkVersion 23
+        minSdkVersion 24
         targetSdkVersion 36
-        versionCode 8
-        versionName "2.2.3"
+        versionCode 11
+        versionName "2.2.5"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
@@ -148,7 +148,11 @@ android {
         resValue "bool", "enableSiteSettingsShortcut", twaManifest.enableSiteSettingsShortcut
         resValue "string", "orientation", twaManifest.orientation
 
-        
+        // Share Target: JSON do web manifest que o android-browser-helper lê para
+        // processar compartilhamentos e abrir o app na URL correta.
+        resValue "string", "shareTarget", '{\\"action\\":\\"https://media.libernet.app/share-target\\",\\"method\\":\\"POST\\",\\"enctype\\":\\"multipart/form-data\\",\\"params\\":{\\"title\\":\\"title\\",\\"text\\":\\"text\\",\\"url\\":\\"url\\",\\"files\\":[{\\"name\\":\\"media\\",\\"accept\\":[\\"image/*\\",\\"video/*\\"]}]}}'
+
+
     }
     signingConfigs {
         release {

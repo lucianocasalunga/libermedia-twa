@@ -1,25 +1,47 @@
 repository: https://github.com/lucianocasalunga/libermedia-twa
-pubkey: npub1s7x7720c6jf8e2vgzeuaeu6tmrh7fzr8hqcrhwcjzkny6h2exp4qqyz53y
-
 release_source: ./app/build/outputs/apk/release/app-release.apk
 
 name: LiberMedia
-summary: Cliente Nostr descentralizado — rede social, Lightning e muito mais
+summary: Nostr social client with feed, reels, messenger and Lightning zaps
 description: |
-  LiberMedia é um cliente Nostr focado em experiência mobile, construído pela LiberNet.
+  LiberMedia is a mobile-first **Nostr** client built by LiberNet. Your identity is a
+  Nostr key you control. Your posts are signed by you and stored on the relays you choose,
+  so you can take your account and followers to any other Nostr app.
 
-  Funcionalidades:
-  - Feed algorítmico com Web of Trust (WoT)
-  - Reels — vídeos curtos estilo TikTok
-  - Mensageiro integrado (DMs via Nostr)
-  - Pagamentos Lightning via NWC (Nostr Wallet Connect)
-  - ZAPs — gorjetas em Bitcoin direto nos posts
-  - Modo visitante — sem precisar de conta
-  - Temas: Abismo (dark), Neve (light) e mais
+  **Features**
+  - Feed with Web of Trust (WoT) filtering, plus a per-relay view
+  - Reels (short videos), long-form articles (blog) and media library
+  - Messenger: direct messages (NIP-17), NIP-29 groups and "Cord" rooms
+  - Zaps and gifts in sats over Lightning (built-in wallet or your own via NWC)
+  - Community Notes, adult-content filter and report/block tools
+  - Themes, accessibility options and several languages (EN, PT, ES, RU, UK, ZH, JA)
+  - Guest mode: browse before creating an account
 
-  Baseado em tecnologia aberta: Nostr, Bitcoin, Lightning Network.
+  **Good to know**
+  - This app is a Trusted Web Activity (TWA): a small Android wrapper around the
+    LiberMedia web app at https://media.libernet.app. It needs Chrome or another
+    browser that supports TWA. The wrapper source is MIT licensed.
+  - The built-in wallet is custodial (run by LiberNet). If you prefer to keep your own
+    keys, connect your own wallet with Nostr Wallet Connect.
 
-tags: [nostr, social, bitcoin, lightning, brasil, português]
+  ---
+
+  **Português:** LiberMedia é um cliente Nostr da LiberNet. Feed com Web of Trust, reels,
+  artigos, mensageiro (DMs, grupos e Cords) e zaps em sats pela Lightning. Sua identidade
+  é a sua chave Nostr: leve sua conta e seus seguidores para qualquer app Nostr.
 license: MIT
 website: https://media.libernet.app
+tags: [nostr, social, bitcoin, lightning, zaps, reels]
+
 icon: ./store_icon.png
+images:
+  - ./zapstore-assets/01.jpg
+  - ./zapstore-assets/02.jpg
+  - ./zapstore-assets/03.jpg
+  - ./zapstore-assets/04.jpg
+  - ./zapstore-assets/05.jpg
+  - ./zapstore-assets/06.jpg
+release_notes: ./CHANGELOG.md
+
+supported_nips: ["01", "05", "17", "29", "47", "57"]
+metadata_sources: []

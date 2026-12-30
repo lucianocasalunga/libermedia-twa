@@ -15,6 +15,7 @@
  */
 package app.libernet.media;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -25,21 +26,39 @@ public class LauncherActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Edge-to-edge: obrigatório no Android 15+ (API 35+).
-        // Deve ser chamado ANTES de super.onCreate() para que o sistema não reverta.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         super.onCreate(savedInstanceState);
-        // Restrição de orientação removida: Android 16 (API 36) proíbe
-        // setRequestedOrientation() para a maioria dos apps (exceto jogos/vídeo).
     }
 
     @Override
     protected Uri getLaunchingUrl() {
-        // Get the original launch Url.
-        Uri uri = super.getLaunchingUrl();
+        Intent intent = getIntent();
+        String action = intent != null ? intent.getAction() : null;
 
-        
+        if (Intent.ACTION_SEND.equals(action) || Intent.ACTION_SEND_MULTIPLE.equals(action)) {
+            String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+            String title = intent.getStringExtra(Intent.EXTRA_SUBJECT);
+            String type = intent.getType();
 
-        return uri;
+            StringBuilder url = new StringBuilder("https://media.libernet.app/share-target");
+            boolean first = true;
+
+            if (title != null && !title.isEmpty()) {
+                url.append("?title=").append(Uri.encode(title));
+                first = false;
+            }
+            if (text != null && !text.isEmpty()) {
+                url.append(first ? "?" : "&").append("text=").append(Uri.encode(text));
+                first = false;
+            }
+            // Para compartilhamento de arquivos (image/*, video/*): abre a tela de upload
+            if (first && type != null && (type.startsWith("image/") || type.startsWith("video/"))) {
+                url.append("?from=file&type=").append(Uri.encode(type));
+            }
+
+            return Uri.parse(url.toString());
+        }
+
+        return super.getLaunchingUrl();
     }
 }
